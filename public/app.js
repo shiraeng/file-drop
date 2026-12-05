@@ -48,26 +48,26 @@ function connect(isSender) {
   };
 
   if (isSender) {
-    setupChannel(pc.createDataChannel('files'), true);
+    setupChannel(pc.createDataChannel('files'));
     pc.createOffer()
       .then((offer) => pc.setLocalDescription(offer))
       .then(() => signal({ description: pc.localDescription }))
       .catch(() => status('שגיאה בחיבור. התחילו מחדש.'));
   } else {
-    pc.ondatachannel = (e) => setupChannel(e.channel, false);
+    pc.ondatachannel = (e) => setupChannel(e.channel);
   }
 }
 
-function setupChannel(ch, isSender) {
+function setupChannel(ch) {
   channel = ch;
   ch.binaryType = 'arraybuffer';
   ch.onopen = () => {
     events.close();
-    show(isSender ? 'send' : null);
-    status(isSender ? 'מחובר. בחרו קבצים לשליחה.' : 'מחובר. ממתין לקבצים...');
+    show('send');
+    status('מחובר. אפשר לשלוח ולקבל קבצים.');
   };
   ch.onclose = () => { show(null); status('החיבור נסגר.'); };
-  if (!isSender) ch.onmessage = (e) => receive(e.data);
+  ch.onmessage = (e) => receive(e.data);
 }
 
 function addItem(text, blob, name) {
