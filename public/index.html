@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>העברה בקוד</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>העברה בקוד</h1>
+    <p class="sub">קבצים בין שני מכשירים, בלי הרשמה</p>
+
+    <section id="home">
+      <button id="receive">קבלת קובץ</button>
+      <form id="join">
+        <label for="code">לשליחה: הקלידו את הקוד מהמכשיר המקבל</label>
+        <input id="code" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="0000" required dir="ltr">
+        <button>התחברות</button>
+      </form>
+    </section>
+
+    <section id="waiting" hidden>
+      <p>הקלידו במכשיר השולח:</p>
+      <div id="shown" dir="ltr"></div>
+    </section>
+
+    <section id="send" hidden>
+      <label class="pick">בחירת קבצים<input id="files" type="file" multiple hidden></label>
+    </section>
+
+    <p id="status" role="status"></p>
+    <progress id="progress" max="1" value="0" hidden></progress>
+    <ul id="list"></ul>
+    <button id="reset" class="link" hidden>התחלה מחדש</button>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
